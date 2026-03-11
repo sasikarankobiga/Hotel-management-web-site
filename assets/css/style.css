@@ -1,0 +1,437 @@
+/* =========================================================
+   GLOBAL / LAYOUT
+========================================================= */
+html,
+body{
+  height:100%;
+  margin:0;
+  padding:0;
+}
+
+body{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:#f5f5f5;
+  font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+a{
+  text-decoration:none;
+}
+
+.main-content{
+  flex:1;
+  width:100%;
+  padding:20px 0;
+}
+
+/* page inner box */
+.main-content > .container{
+  background:rgba(255,255,255,0.92);
+  border-radius:12px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  padding:20px;
+}
+
+/* home page should not get white content box */
+body.bg-home .main-content > .container{
+  background:transparent !important;
+  box-shadow:none !important;
+  border-radius:0 !important;
+  padding:0 !important;
+}
+
+/* =========================================================
+   PAGE BACKGROUNDS
+========================================================= */
+body.bg-home{
+  background:url('../images/one.jpg') center/cover no-repeat fixed;
+}
+
+body.bg-admin{
+  background:url('../images/admin-dashboard.jpg') center/cover no-repeat fixed;
+}
+
+body.bg-user{
+  background:url('../images/room.jpg') center/cover no-repeat fixed;
+}
+
+body.bg-admin-rooms{
+  background:url('../images/admin-dashboard.jpg') center/cover no-repeat fixed;
+}
+
+body.bg-user-bookings{
+  background:url('../images/room.jpg') center/cover no-repeat fixed;
+}
+
+/* =========================================================
+   TYPOGRAPHY
+========================================================= */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6{
+  color:#343a40;
+  margin-bottom:18px;
+}
+
+p.success{
+  color:green;
+  font-weight:700;
+}
+
+p.error{
+  color:red;
+  font-weight:700;
+}
+
+/* =========================================================
+   BUTTONS
+========================================================= */
+button,
+.btn{
+  border:none;
+  padding:8px 14px;
+  border-radius:6px;
+  cursor:pointer;
+  background-color:#007bff;
+  color:#fff;
+}
+
+button:hover,
+.btn:hover{
+  background-color:#0056b3;
+  color:#fff;
+}
+
+/* =========================================================
+   FORMS
+========================================================= */
+form input,
+form select,
+form textarea{
+  width:100%;
+  padding:8px 10px;
+  margin:6px 0;
+  border-radius:6px;
+  border:1px solid #ced4da;
+  box-sizing:border-box;
+}
+
+form textarea{
+  resize:vertical;
+}
+
+form button{
+  margin-top:10px;
+}
+
+/* =========================================================
+   TABLES
+========================================================= */
+table{
+  width:100%;
+  border-collapse:collapse;
+  margin-top:15px;
+  background-color:#fff;
+}
+
+table th,
+table td{
+  border:1px solid #dee2e6;
+  padding:10px;
+  text-align:center;
+  vertical-align:middle;
+}
+
+table th{
+  background-color:#00c26e;
+  color:#fff;
+}
+
+table tr:nth-child(even){
+  background-color:#f2f2f2;
+}
+
+/* =========================================================
+   CARDS
+========================================================= */
+.card{
+  border:none;
+  border-radius:10px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.10);
+  transition:transform .2s ease;
+}
+
+.card:hover{
+  transform:translateY(-3px);
+}
+
+.card-body{
+  padding:15px;
+}
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+.luxury-navbar{
+  background:#1f252b !important;
+  padding:12px 0;
+}
+
+.luxury-navbar .navbar-brand{
+  color:#ffffff !important;
+  font-size:2rem;
+  font-weight:700;
+}
+
+.luxury-navbar .navbar-brand:hover,
+.luxury-navbar .navbar-brand:focus{
+  color:#ffffff !important;
+}
+
+.luxury-navbar .nav-link{
+  color:#ffffff !important;
+  margin-left:12px;
+  font-weight:500;
+}
+
+.luxury-navbar .nav-link:hover,
+.luxury-navbar .nav-link:focus{
+  color:#f1f1f1 !important;
+}
+
+.luxury-navbar .navbar-toggler{
+  border-color:rgba(255,255,255,0.35);
+}
+
+.luxury-navbar .navbar-toggler:focus{
+  box-shadow:none;
+}
+
+.luxury-navbar .navbar-toggler-icon{
+  filter:invert(1);
+}
+
+/* navbar container should stay transparent */
+.luxury-navbar .container{
+  background:transparent !important;
+  box-shadow:none !important;
+  border-radius:0 !important;
+  padding:0 12px !important;
+}
+
+/* =========================================================
+   HERO SECTION
+========================================================= */
+.hero{
+  min-height:500px;
+  background-size:cover;
+  background-position:center;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+}
+
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:rgba(0,0,0,0.25);
+}
+
+.hero *{
+  position:relative;
+  z-index:1;
+}
+
+.hero .hero-content{
+  max-width:900px;
+  padding:0 16px;
+  background:transparent;
+}
+
+.hero h1{
+  font-size:3rem;
+  font-weight:800;
+  color:#fff;
+  text-shadow:0 10px 30px rgba(0,0,0,0.35);
+}
+
+.hero p{
+  font-size:1.1rem;
+  color:#fff;
+  text-shadow:0 10px 30px rgba(0,0,0,0.35);
+}
+
+/* =========================================================
+   HOME PAGE TEXT / CARDS
+========================================================= */
+body.bg-home h2,
+body.bg-home .text-center{
+  color:#fff;
+  text-shadow:0 6px 18px rgba(0,0,0,0.35);
+}
+
+body.bg-home .room-card,
+body.bg-home .card{
+  background:rgba(255,255,255,0.94);
+}
+
+/* =========================================================
+   ROOM GRID / CARDS
+========================================================= */
+.room-grid{
+  width:min(1100px, 100%);
+  margin:18px auto 0;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:22px;
+  align-items:stretch;
+}
+
+.room-card{
+  background:#fff;
+  border-radius:18px;
+  overflow:hidden;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  transition:transform .2s ease, box-shadow .2s ease;
+  position:relative;
+  display:flex;
+  flex-direction:column;
+  min-height:360px;
+}
+
+.room-card:hover{
+  transform:translateY(-6px);
+  box-shadow:0 18px 45px rgba(0,0,0,0.12);
+}
+
+.room-img{
+  height:190px;
+  width:100%;
+  object-fit:cover;
+  display:block;
+  background:#f2f2f2;
+}
+
+.room-price{
+  position:absolute;
+  top:14px;
+  right:14px;
+  background:rgba(0,0,0,0.78);
+  color:#fff;
+  padding:7px 10px;
+  border-radius:999px;
+  font-size:14px;
+  font-weight:700;
+}
+
+.room-body{
+  padding:16px;
+  display:flex;
+  flex-direction:column;
+  flex:1;
+}
+
+.room-title{
+  font-size:18px;
+  font-weight:800;
+  margin:0 0 8px;
+}
+
+.room-meta{
+  display:flex;
+  gap:10px;
+  justify-content:flex-start;
+  margin:0 0 12px;
+  font-size:13px;
+  color:#333;
+  flex-wrap:wrap;
+}
+
+.room-meta span{
+  background:#f6f7fb;
+  padding:7px 10px;
+  border-radius:10px;
+  white-space:nowrap;
+}
+
+.room-desc{
+  color:#555;
+  font-size:14px;
+  line-height:1.5;
+  margin:0;
+  overflow:hidden;
+  display:-webkit-box;
+  -webkit-box-orient:vertical;
+  -webkit-line-clamp:3;
+  line-clamp:3;
+}
+
+/* =========================================================
+   FOOTER
+========================================================= */
+.site-footer{
+  margin-top:auto;
+  background:#111;
+  color:#fff;
+  text-align:center;
+  padding:12px 15px;
+  font-size:14px;
+  width:100%;
+}
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+@media screen and (max-width:768px){
+  .hero h1{
+    font-size:2.2rem;
+  }
+
+  .luxury-navbar .navbar-brand{
+    font-size:1.6rem;
+  }
+
+  .main-content{
+    padding:12px 0;
+  }
+
+  .main-content > .container{
+    padding:15px;
+  }
+}
+
+@media (max-width:480px){
+  .room-img{
+    height:170px;
+  }
+}
+.action-buttons{
+    display:flex;
+    gap:8px;
+    justify-content:center;
+}
+
+.btn-approve{
+    background:#28a745;
+    color:#fff;
+    padding:5px 12px;
+    border-radius:5px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.btn-reject{
+    background:#dc3545;
+    color:#fff;
+    padding:5px 12px;
+    border-radius:5px;
+    text-decoration:none;
+    font-size:14px;
+}
